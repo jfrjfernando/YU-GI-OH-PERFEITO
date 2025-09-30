@@ -481,6 +481,15 @@
     </style>
 </head>
 <body class="bg-black text-white">
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="src/assets/audio/background-music.ogg" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button id="musicButton" class="absolute top-4 right-4 text-2xl text-white retro-border p-2 z-50">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
     <!-- Start Screen -->
     <div id="startScreen" class="fixed inset-0 z-50 retro-border">
         <img src="src/assets/images/DM2.png" class="bottom-left-image float-animation" alt="Yu-Gi-Oh! Logo">
@@ -501,7 +510,7 @@
                 <p>© 2025 ALL RIGHTS RESERVED</p>
             </div>
         </div>
-        
+
         <div class="signature text-gray-500">
             <p>JHONY WICTOR SANTOS</p>
         </div>
@@ -747,9 +756,13 @@
         const playerMonsterImage = document.getElementById('playerMonsterImage');
         const botMonster = document.getElementById('botMonster');
         const botMonsterImage = document.getElementById('botMonsterImage');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicButton = document.getElementById('musicButton');
         
         // Initialize Game
         function initGame() {
+            // Start background music
+            backgroundMusic.play();
             // Reativar botão de jogar novamente
             playAgainButton.style.display = 'block';
             
@@ -1280,6 +1293,16 @@
         
         backButton.addEventListener('click', () => {
             guideModal.style.display = 'none';
+        });
+
+        musicButton.addEventListener('click', () => {
+            if (backgroundMusic.paused) {
+                backgroundMusic.play();
+                musicButton.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                backgroundMusic.pause();
+                musicButton.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
         });
     </script>
 </body>
